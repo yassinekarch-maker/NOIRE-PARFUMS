@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta name="description" content="NOIRÉ PARFUMS - اكتشفي عطرك المفضل بلمسة من الفخامة.">
+  <title>NOIRÉ PARFUMS | عطور الفخامة</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+    :root{--black:#090909;--panel:#121212;--gold:#c9a45c;--gold2:#f0d89c;--muted:#aaa;--line:rgba(201,164,92,.22)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:var(--black);color:#f7f3eb;font-family:'Cairo',sans-serif}
+    a{color:inherit;text-decoration:none}button,input{font:inherit}
+    .topbar{background:#c9a45c;color:#090909;text-align:center;padding:8px 12px;font-size:13px;font-weight:700}
+    header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1180px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .brand{font-family:'Playfair Display',serif;letter-spacing:2px;font-size:25px;color:var(--gold2);font-weight:700;direction:ltr}
+    .brand small{display:block;font:10px 'Cairo',sans-serif;letter-spacing:4px;text-align:center;color:#eee}
+    .navlinks{display:flex;gap:24px;color:#ddd;font-size:14px}.navlinks a:hover{color:var(--gold2)}
+    .nav-actions{display:flex;align-items:center;gap:8px}.langbtn{background:#151515;color:var(--gold2);border:1px solid var(--gold);padding:9px 13px;border-radius:4px;font-weight:800;cursor:pointer}.cartbtn,.goldbtn{border:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#100e09;padding:10px 17px;border-radius:4px;font-weight:800;cursor:pointer}
+    .hero{max-width:1180px;margin:34px auto 55px;padding:0 22px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px}
+    .hero-art{min-height:390px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#050505;box-shadow:0 12px 40px #0009}
+    .hero-logo{display:block;width:100%;height:100%;max-height:520px;object-fit:contain}.hero-art:before,.hero-art:after{display:none}
+    .hero-art:after{width:330px;height:330px;border-color:rgba(201,164,92,.13)}
+    .hero-seal{position:relative;z-index:1;text-align:center;padding:30px}
+    .hero-monogram{font-family:'Playfair Display',serif;color:var(--gold2);font-size:76px;line-height:1;text-shadow:0 0 28px #c9a45c55}
+    .hero-rule{height:1px;width:145px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px auto}
+    .hero-word{font-family:'Playfair Display',serif;color:#f0d89c;letter-spacing:7px;font-size:27px}
+    .hero-sub{color:#c9a45c;letter-spacing:4px;font-size:11px;margin-top:7px}
+    .hero-bottle{position:absolute;z-index:0;bottom:-48px;width:105px;height:155px;border:1px solid #c9a45c66;border-radius:18px 18px 25px 25px;background:linear-gradient(90deg,#080808,#262018 45%,#090909);box-shadow:0 0 45px #c9a45c22}
+    .hero-bottle:before{content:"";position:absolute;width:42px;height:38px;left:30px;top:-38px;background:linear-gradient(90deg,#111,#5c4825,#111);border:1px solid #b8954d;border-radius:5px 5px 1px 1px}
+    .hero-bottle:after{content:"NP";position:absolute;top:55px;left:0;right:0;text-align:center;font-family:serif;color:var(--gold2);font-size:24px}
+    .trustbar{max-width:1180px;margin:-20px auto 48px;padding:0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .trustitem{background:#111;border:1px solid var(--line);padding:13px 10px;text-align:center;border-radius:4px;color:#d8c9a7;font-size:13px}
+    .trustitem strong{display:block;color:var(--gold2);font-size:14px;margin-bottom:3px}
+    .product-count{color:var(--gold);font-size:12px;margin-top:7px}
+    .product{position:relative;overflow:hidden}
+    .product:before{content:"";position:absolute;top:0;right:0;width:42px;height:42px;border-top:1px solid #c9a45c55;border-right:1px solid #c9a45c55}
+    .product .bottle{transition:transform .25s}
+    .product:hover .bottle{transform:translateY(-4px) scale(1.06)}
+    .add{font-weight:700}
+    .about-mark{font-family:'Playfair Display',serif;font-size:30px;color:var(--gold2);letter-spacing:4px;margin-bottom:10px}
+    .eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:700}
+    h1{font-size:clamp(35px,5vw,62px);line-height:1.25;margin:13px 0;color:#fff}
+    h1 span{color:var(--gold2)}
+    .hero p{color:#c5c0b7;line-height:2;max-width:520px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+    .outlinebtn{padding:10px 18px;border:1px solid var(--gold);color:var(--gold2);border-radius:4px}
+
+    .section{max-width:1180px;margin:0 auto;padding:0 22px 65px}
+    .sectionhead{text-align:center;margin-bottom:28px}.sectionhead h2{font-size:30px;margin:5px 0;color:var(--gold2)}
+    .sectionhead p{color:var(--muted);font-size:14px;margin:0}
+    .tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}
+    .search{flex:1;min-width:220px;background:#151515;border:1px solid var(--line);color:white;padding:12px 15px;border-radius:4px;outline:none}
+    .search:focus{border-color:var(--gold)}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .filter{background:#171717;color:#ddd;border:1px solid #333;padding:8px 13px;border-radius:3px;cursor:pointer;font-size:13px}
+    .filter.active,.filter:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+    .product{background:linear-gradient(160deg,#171717,#0e0e0e);border:1px solid #28231a;border-radius:5px;padding:18px 15px;min-height:205px;display:flex;flex-direction:column;transition:.25s}
+    .product:hover{transform:translateY(-4px);border-color:var(--gold)}
+    .bottle{height:75px;width:48px;margin:0 auto 12px;border:1px solid #bda36d;border-radius:8px 8px 12px 12px;background:linear-gradient(90deg,#5c4925,#e8d49a 40%,#8b6d35);position:relative;box-shadow:0 8px 18px #000}
+    .bottle:before{content:"";position:absolute;width:24px;height:17px;top:-17px;left:11px;background:#171717;border:1px solid #7e693c;border-radius:4px 4px 1px 1px}
+    .bottle:after{content:"N";position:absolute;inset:20px 0 auto;text-align:center;color:#302511;font-family:serif;font-size:19px}
+    .product h3{text-align:center;font-size:15px;margin:0 0 12px;min-height:27px}
+    .productfoot{margin-top:auto;display:flex;align-items:center;justify-content:center}
+    .add{background:transparent;color:var(--gold2);border:1px solid var(--gold);padding:7px 13px;border-radius:3px;cursor:pointer;font-size:12px}
+    .add:hover{background:var(--gold);color:#111}
+    .empty{grid-column:1/-1;text-align:center;color:#aaa;padding:35px}
+    .about{background:linear-gradient(120deg,#17140e,#0c0c0c);border-block:1px solid var(--line);padding:45px 22px;text-align:center}
+    .about h2{color:var(--gold2);margin:0 0 10px}.about p{color:#c4bfb5;max-width:650px;margin:auto;line-height:2}
+    footer{padding:30px 20px;text-align:center;color:#888;font-size:13px}
+    .wa-float{position:fixed;left:18px;bottom:18px;z-index:20;background:#1fa855;color:white;padding:12px 17px;border-radius:30px;font-weight:700;box-shadow:0 6px 25px #0008}
+    .modalback{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:15px}
+    .modalback.show{display:flex}.modal{width:min(520px,100%);max-height:85vh;overflow:auto;background:#141414;border:1px solid var(--gold);padding:22px;border-radius:7px}
+    .modalhead{display:flex;justify-content:space-between;align-items:center}.modal h2{color:var(--gold2);margin:0 0 15px}
+    .close{background:none;border:0;color:#fff;font-size:25px;cursor:pointer}
+    .cartline{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding:10px 0;gap:12px}
+    .qty{display:flex;align-items:center;gap:8px}.qty button{background:#29251b;color:var(--gold2);border:1px solid var(--line);width:27px;height:27px;cursor:pointer}
+    .remove{background:none;border:0;color:#d88;cursor:pointer;font-size:12px}
+    .field{display:block;width:100%;margin:10px 0;background:#0b0b0b;color:white;border:1px solid #39332a;padding:11px;border-radius:3px}
+    .hint{font-size:12px;color:#aaa;line-height:1.7}.send{width:100%;margin-top:12px;padding:13px}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(3,1fr)}.hero{gap:22px}.navlinks{gap:12px}}
+    @media(max-width:620px){.nav{padding:12px 15px}.navlinks{display:none}.brand{font-size:21px}.hero{grid-template-columns:1fr;margin-top:25px}.hero-art{min-height:285px}.hero-logo{max-height:380px}.trustbar{grid-template-columns:1fr;margin-top:-22px;gap:7px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.product{padding:15px 9px}.section{padding-inline:14px}.tools{align-items:stretch}.filters{overflow:auto;flex-wrap:nowrap;padding-bottom:5px}.filter{white-space:nowrap}}
+  </style>
+</head>
+<body>
+  <div class="topbar" id="topbarText">✨ عيشي سحر العطر… وخلي بصمتك تبقى ✨</div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#"><img src="logo.png" alt="NOIRÉ PARFUMS" style="width:46px;height:46px;object-fit:cover;border-radius:50%;vertical-align:middle;margin-left:9px;border:1px solid #c9a45c;box-shadow:0 0 16px #c9a45c22">NOIRÉ <small>PARFUMS</small></a>
+      <div class="navlinks"><a href="#home" id="navHome">الرئيسية</a><a href="#shop" id="navShop">العطور</a><a href="#about" id="navAbout">من نحن</a></div>
+      <div class="nav-actions"><button class="langbtn" id="langToggle" onclick="toggleLanguage()">FR</button><button class="cartbtn" id="cartButton" onclick="openCart()">السلة <span id="cartCount">0</span> 🛍</button></div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">THE ART OF FRAGRANCE</div>
+        <h1 id="heroTitle">عطرك… <span>توقيعك الخاص</span></h1>
+        <p id="heroText">مرحبا بك في NOIRÉ PARFUMS، اكتشفي تشكيلة من الروائح الأنيقة واختاري العطر اللي كيعبر على شخصيتك. الفخامة كتبدا من التفاصيل.</p>
+        <div class="hero-actions"><a class="goldbtn" id="discoverBtn" href="#shop">اكتشفي العطور</a><a class="outlinebtn" id="contactBtn" href="https://wa.me/212684309057" target="_blank" rel="noopener">تواصلي معنا</a></div>
+      </div>
+      <div class="hero-art"><img class="hero-logo" src="logo.png" alt="NOIRÉ PARFUMS"></div>
+      </div>
+    </section>
+    <div class="trustbar">
+      <div class="trustitem"><strong>اختيار راقٍ</strong>روائح لكل الأذواق</div>
+      <div class="trustitem"><strong>طلب سهل</strong>اختاري من السلة مباشرة</div>
+      <div class="trustitem"><strong>تواصل مباشر</strong>تأكيد الطلب عبر واتساب</div>
+    </div>
+
+    <section class="section" id="shop">
+      <div class="sectionhead"><div class="eyebrow">OUR COLLECTION</div><h2 id="collectionTitle">تشكيلة العطور</h2><p id="collectionText">اختاري العطر المفضل عندك وزيديه للسلة</p><div class="product-count" id="collectionCount">مجموعة متنوعة من العطور المختارة</div></div>
+      <div class="tools">
+        <input class="search" id="search" type="search" placeholder="قلبي على العطر بالاسم..." oninput="renderProducts()">
+        <div class="filters">
+          <button class="filter active" data-cat="all" onclick="setCategory('all',this)">الكل</button>
+          <button class="filter" data-cat="women" onclick="setCategory('women',this)">نسائي</button>
+          <button class="filter" data-cat="men" onclick="setCategory('men',this)">رجالي / مشترك</button>
+        </div>
+      </div>
+      <div class="grid" id="products"></div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-mark">NOIRÉ</div>
+      <div class="eyebrow">NOIRÉ PARFUMS</div>
+      <h2 id="aboutTitle">الفخامة في كل رشة</h2>
+      <p id="aboutText">اختاري من مجموعتنا، ضيفي اختياراتك للسلة، وكمّلي الطلب عبر واتساب بسهولة. لأي استفسار حول الثمن أو التوفر، تواصلي معنا مباشرة.</p>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> NOIRÉ PARFUMS — جميع الحقوق محفوظة</footer>
+  <a class="wa-float" href="https://wa.me/212684309057" target="_blank" rel="noopener">WhatsApp ✆</a>
+
+  <div class="modalback" id="cartModal" onclick="backdropClose(event)">
+    <div class="modal">
+      <div class="modalhead"><h2 id="cartTitle">سلة المشتريات</h2><button class="close" onclick="closeCart()">×</button></div>
+      <div id="cartItems"></div>
+      <p id="cartEmpty" class="hint">السلة ديالك مازال خاوية. اختاري شي عطر من التشكيلة.</p>
+      <hr style="border-color:#39332a">
+      <h3 id="deliveryTitle" style="color:var(--gold2)">معلومات التوصيل</h3>
+      <input class="field" id="customerName" placeholder="الاسم الكامل">
+      <input class="field" id="customerPhone" type="tel" placeholder="رقم الهاتف">
+      <input class="field" id="customerCity" placeholder="المدينة والعنوان">
+      <textarea class="field" id="customerNote" rows="2" placeholder="ملاحظة إضافية (اختياري)"></textarea>
+      <p class="hint" id="checkoutHint">منين تضغطي على تأكيد الطلب، غادي يتحل واتساب برسالة فيها تفاصيل الطلب باش تصيفطيها لينا.</p>
+      <button class="goldbtn send" id="checkoutButton" onclick="checkout()">تأكيد الطلب عبر WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+
+    let currentLanguage = "ar";
+    const words = {
+      ar: {
+        topbarText:"✨ عيشي سحر العطر… وخلي بصمتك تبقى ✨",navHome:"الرئيسية",navShop:"العطور",navAbout:"من نحن",checkoutHint:"منين تضغطي على تأكيد الطلب، غادي يتحل واتساب برسالة فيها تفاصيل الطلب باش تصيفطيها لينا.",aboutText:"اختاري من مجموعتنا، ضيفي اختياراتك للسلة، وكمّلي الطلب عبر واتساب بسهولة. لأي استفسار حول الثمن أو التوفر، تواصلي معنا مباشرة.",heroTitle:"عطرك… <span>توقيعك الخاص</span>",
+        heroText:"مرحبا بك في NOIRÉ PARFUMS، اكتشفي تشكيلة من الروائح الأنيقة واختاري العطر اللي كيعبر على شخصيتك. الفخامة كتبدا من التفاصيل.",
+        discoverBtn:"اكتشفي العطور",contactBtn:"تواصلي معنا",collectionTitle:"تشكيلة العطور",collectionText:"اختاري العطر المفضل عندك وزيديه للسلة",
+        collectionCount:"مجموعة متنوعة من العطور المختارة",aboutTitle:"الفخامة في كل رشة",cartTitle:"سلة المشتريات",
+        deliveryTitle:"معلومات التوصيل",checkoutButton:"تأكيد الطلب عبر WhatsApp",cartButton:"السلة",
+        search:"قلبي على العطر بالاسم...",name:"الاسم الكامل",phone:"رقم الهاتف",city:"المدينة والعنوان",note:"ملاحظة إضافية (اختياري)",
+        add:"＋ زيدي للسلة",empty:"ما لقيناش هاد العطر، جربي اسم آخر.",remove:"حذف",
+        emptyAlert:"السلة خاوية، اختاري عطر واحد على الأقل.",required:"عافاك عمري الاسم ورقم الهاتف والمدينة والعنوان.",
+        intro:"السلام عليكم، بغيت نأكد هاد الطلب من NOIRÉ PARFUMS:",qty:"الكمية",customer:"الاسم",tel:"رقم الهاتف",address:"المدينة والعنوان",noteLabel:"ملاحظة",confirm:"المرجو تأكيد الثمن والتوفر. شكراً."
+      },
+      fr: {
+        topbarText:"✨ L’élégance d’un parfum, une signature inoubliable ✨",navHome:"Accueil",navShop:"Parfums",navAbout:"À propos",checkoutHint:"En confirmant, WhatsApp s’ouvrira avec le récapitulatif de votre commande. Il vous suffira de l’envoyer.",aboutText:"Choisissez vos parfums, ajoutez-les au panier et finalisez facilement votre commande sur WhatsApp. Pour toute question sur le prix ou la disponibilité, contactez-nous directement.",heroTitle:"Votre parfum… <span>votre signature</span>",
+        heroText:"Bienvenue chez NOIRÉ PARFUMS. Découvrez une sélection de fragrances élégantes et choisissez le parfum qui exprime votre personnalité. Le luxe est dans les détails.",
+        discoverBtn:"Découvrir les parfums",contactBtn:"Nous contacter",collectionTitle:"Notre collection",collectionText:"Choisissez votre parfum préféré et ajoutez-le au panier",
+        collectionCount:"Une sélection variée de fragrances",aboutTitle:"Le luxe à chaque vaporisation",cartTitle:"Votre panier",
+        deliveryTitle:"Informations de livraison",checkoutButton:"Confirmer la commande sur WhatsApp",cartButton:"Panier",
+        search:"Rechercher un parfum par nom...",name:"Nom complet",phone:"Numéro de téléphone",city:"Ville et adresse",note:"Note supplémentaire (facultatif)",
+        add:"＋ Ajouter au panier",empty:"Aucun parfum trouvé. Essayez un autre nom.",remove:"Supprimer",
+        emptyAlert:"Votre panier est vide. Ajoutez au moins un parfum.",required:"Veuillez saisir votre nom, téléphone, ville et adresse.",
+        intro:"Bonjour, je souhaite confirmer cette commande chez NOIRÉ PARFUMS :",qty:"Quantité",customer:"Nom",tel:"Téléphone",address:"Ville et adresse",noteLabel:"Note",confirm:"Merci de confirmer le prix et la disponibilité."
+      }
+    };
+    function toggleLanguage(){
+      currentLanguage = currentLanguage === "ar" ? "fr" : "ar";
+      const t = words[currentLanguage];
+      document.documentElement.lang = currentLanguage;
+      document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+      Object.keys(t).forEach(id => {
+        const el = document.getElementById(id);
+        if(el && !["cartButton","search","name","phone","city","note","add","empty","remove","emptyAlert","required","intro","qty","customer","tel","address","noteLabel","confirm"].includes(id)){
+          if(id === "heroTitle") el.innerHTML = t[id]; else el.textContent = t[id];
+        }
+      });
+      const cartButton = document.getElementById("cartButton");
+      if(cartButton) cartButton.innerHTML = t.cartButton + ' <span id="cartCount">' + Object.values(cart).reduce((a,n)=>a+n,0) + '</span> 🛍';
+      document.getElementById("langToggle").textContent = currentLanguage === "ar" ? "FR" : "عربي";
+      document.getElementById("search").placeholder = t.search;
+      document.getElementById("customerName").placeholder = t.name;
+      document.getElementById("customerPhone").placeholder = t.phone;
+      document.getElementById("customerCity").placeholder = t.city;
+      document.getElementById("customerNote").placeholder = t.note;
+      renderProducts(); updateCart();
+    }
+
+    const WHATSAPP = "212684309057";
+    const products = [
+      ["Baccara Rouge","women"],["Si Armani","women"],["Kayali","women"],["Chance","women"],
+      ["Lady Million","women"],["Light Blue","women"],["My Burberry Black","women"],["La Belle","women"],
+      ["Black XS","women"],["Yara","women"],["Her","women"],["Vert","women"],["Candy Love","women"],
+      ["For Her","women"],["Goddess","women"],["Panthère","women"],["Good Girl","women"],
+      ["Burberry Her","women"],["J'adore","women"],["La Nuit Trésor","women"],["Paradoxe","women"],
+      ["Coco Vanille","women"],["Coco Chanel","women"],["Scandal","women"],["Libre","women"],
+      ["Black Opium","women"],["Imperatrice","women"],["La Vie Est Belle","women"],["Hypnotic","women"],
+      ["Because It's You","women"],["Rose Vanille","women"],["Escada","women"],["Exotic","women"],
+      ["Wanted","men"],["Gucci Bloom","women"],["Allure Femme","women"],["The One","women"],
+      ["Jasmine","women"],["Passion","women"],["Musc","unisex"],["Oud","unisex"],
+      ["Choco Mora","women"],["Nina Ricci","women"],["Blossom","women"],["Dream","women"],
+      ["Queen","women"],["Woodeb","men"],["Rose Mora","women"]
+    ];
+    let cart = {};
+    let category = "all";
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    function renderProducts(){
+      const q=document.getElementById("search").value.trim().toLowerCase();
+      const filtered=products.filter(([name,cat])=>(category==="all" || (category==="women"?cat==="women":cat==="men"||cat==="unisex")) && name.toLowerCase().includes(q));
+      const root=document.getElementById("products");
+      root.innerHTML=filtered.length?filtered.map(([name])=>`<article class="product"><div class="bottle"></div><h3>${esc(name)}</h3><div class="productfoot"><button class="add" onclick="addToCart('${esc(name).replace(/'/g,"\\'")}')">${words[currentLanguage].add}</button></div></article>`).join(""):`<div class="empty">${words[currentLanguage].empty}</div>`;
+    }
+    function setCategory(cat,btn){category=cat;document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderProducts()}
+    function addToCart(name){cart[name]=(cart[name]||0)+1;updateCart();const b=document.getElementById("cartCount");b.textContent=Object.values(cart).reduce((a,n)=>a+n,0)}
+    function updateCart(){
+      const entries=Object.entries(cart);document.getElementById("cartEmpty").style.display=entries.length?"none":"block";
+      document.getElementById("cartItems").innerHTML=entries.map(([name,qty])=>`<div class="cartline"><strong>${esc(name)}</strong><div class="qty"><button onclick="changeQty('${esc(name)}',-1)">−</button><span>${qty}</span><button onclick="changeQty('${esc(name)}',1)">+</button><button class="remove" onclick="removeItem('${esc(name)}')">${words[currentLanguage].remove}</button></div></div>`).join("");
+      document.getElementById("cartCount").textContent=entries.reduce((a,[,n])=>a+n,0);
+    }
+    function changeQty(name,n){cart[name]=(cart[name]||0)+n;if(cart[name]<=0)delete cart[name];updateCart()}
+    function removeItem(name){delete cart[name];updateCart()}
+    function openCart(){updateCart();document.getElementById("cartModal").classList.add("show")}
+    function closeCart(){document.getElementById("cartModal").classList.remove("show")}
+    function backdropClose(e){if(e.target.id==="cartModal")closeCart()}
+    function checkout(){
+      const entries=Object.entries(cart);if(!entries.length){alert(words[currentLanguage].emptyAlert);return}
+      const name=document.getElementById("customerName").value.trim();
+      const phone=document.getElementById("customerPhone").value.trim();
+      const city=document.getElementById("customerCity").value.trim();
+      const note=document.getElementById("customerNote").value.trim();
+      if(!name||!phone||!city){alert(words[currentLanguage].required);return}
+      const t=words[currentLanguage];
+      const lines=entries.map(([p,q])=>`• ${p} — ${t.qty}: ${q}`).join("\n");
+      const msg=`${t.intro}\n\n${lines}\n\n${t.customer}: ${name}\n${t.tel}: ${phone}\n${t.address}: ${city}${note?`\n${t.noteLabel}: ${note}`:""}\n\n${t.confirm}`;
+      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
+    }
+    document.getElementById("year").textContent=new Date().getFullYear();
+    document.getElementById("search").placeholder=words.ar.search;
+    document.getElementById("customerName").placeholder=words.ar.name;
+    document.getElementById("customerPhone").placeholder=words.ar.phone;
+    document.getElementById("customerCity").placeholder=words.ar.city;
+    document.getElementById("customerNote").placeholder=words.ar.note;
+    renderProducts();
+  </script>
+</body>
+</html>
